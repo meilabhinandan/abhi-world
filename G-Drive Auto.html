@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G-Drive Auto</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px}
+input,button{font:inherit;padding:11px;box-sizing:border-box;width:100%;margin-top:10px}
+</style>
+<h1>G-Drive Auto</h1>
+<p>Apps Script ka Web app URL ek baar paste karo. Agli baar seedha tool khulega.</p>
+<input id="url" placeholder="https://script.google.com/macros/s/.../exec">
+<button id="save">Save karke kholo</button>
+<p id="msg" role="status"></p>
+<script>
+const box = document.getElementById('url');
+const good = u => u.startsWith('https://script.google.com/') && u.endsWith('/exec');
+let saved = '';
+try { saved = localStorage.getItem('gdriveAutoUrl') || ''; } catch (e) {}
+box.value = saved;
+if (good(saved) && location.hash !== '#change') location.replace(saved);
+document.getElementById('save').onclick = () => {
+  const u = box.value.trim();
+  if (!good(u)) {
+    document.getElementById('msg').textContent = 'Poora Web app URL daalo, jo /exec par khatam hota hai.';
+    return;
+  }
+  try { localStorage.setItem('gdriveAutoUrl', u); } catch (e) {}
+  location.href = u;
+};
+</script>
